@@ -7,4 +7,6 @@ ordre: 2
 
 **Un suivi entre les séances** : questions de l'élève, correction des exercices donnés, relances pour s'assurer d'un travail régulier. J'ai développé un logiciel pour faciliter ce suivi ; il permet aussi aux parents de voir le travail effectué.
 
+![Capture de la plateforme de suivi FoxBox](../../assets/capture-foxbox.png)
+
 **Des acquis sur le long terme**, grâce à des outils éprouvés des sciences cognitives (répétition espacée, boîte de Leitner…). Il ne s'agit pas seulement de réussir le prochain contrôle, mais que les notions restent acquises pour la suite : brevet, bac, études supérieures.
