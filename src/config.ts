@@ -39,7 +39,7 @@ export const site = {
   // (ou utilisez la commande : npm run coder -- "votre texte").
   telephoneCode: 'NTMgNDMgOTMgMTggNzA=',
   telephoneLienCode: 'NTM0MzkzMTg3MzMr',
-  emailCode: 'cmYueG9maXN5aHBAZW5uZWl0ZQ==',
+  emailCode: 'cmYueG9maXN5aHBAc3J1b2M=',
   // Lien de réservation Cal.com (laissez '' tant qu'il n'existe pas).
   lienCal: '',
 
