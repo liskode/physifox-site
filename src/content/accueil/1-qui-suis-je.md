@@ -9,4 +9,4 @@ J'ai enseigné cinq ans au lycée français d'Ottawa, mais aussi dans le systèm
 
 Je suis un enseignant bienveillant qui cherche à cultiver l'intérêt des élèves pour la matière, et à leur donner les outils et la méthode pour gagner en efficacité et en autonomie.
 
-J'ai également une longue pratique des cours particuliers : je travaillais pour Acadomia lorsque j'étais étudiant dans les années 1990 (la société s'appelait à l'époque Cours Étude Secours...)
+Pour des raisons de logistique personnelle et des besoins actuels vu le contexte compliqué des lycées parisiens cette année, j'ai choisi de lancer cette offre de cours particuliers cette année 2027.
