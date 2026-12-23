@@ -1,0 +1,10 @@
+---
+// <Protege type="tel" /> : lien vers le téléphone ou l'e-mail, invisible pour les robots
+import { site, contact } from '../config';
+import { coder } from '../protection';
+interface Props { type: 'tel' | 'sms' | 'mail'; class?: string; revele?: boolean }
+const { type, class: classe, revele = false } = Astro.props;
+const valeur = type === 'mail' ? contact.email : contact.telephoneLien;
+const affichage = type === 'mail' ? contact.email : contact.telephone;
+---
+<a href="#contact" class:list={['protege', classe]} data-type={type} data-v={coder(valeur)} data-a={coder(affichage)} data-revele={revele ? '1' : undefined}><slot /></a>

@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+import { site, prix } from '../config';
+
+interface Props {
+  titre: string;
+  description: string;
+  image?: string;
+  type?: string;
+  noindex?: boolean;
+  jsonld?: object[]; // données structurées propres à la page
+}
+const { titre, description, image, type, noindex, jsonld = [] } = Astro.props;
+
+// Données structurées communes : l'entreprise (sans adresse de local affichée)
+const entreprise = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'EducationalOrganization'],
+  '@id': `${site.url}/#entreprise`,
+  name: 'Physifox',
+  description: 'Cours particuliers de physique-chimie et de mathématiques à domicile dans l’Est parisien, à Montreuil, Bagnolet et Vincennes.',
+  url: site.url,
+  logo: `${site.url}/images/icone-512.png`,
+  image: `${site.url}/images/partage.png`,
+  priceRange: `${prix.heureApresCredit}–${prix.heure} € / h`,
+  founder: { '@id': `${site.url}/#personne` },
+  address: { '@type': 'PostalAddress', addressLocality: 'Paris', postalCode: '75020', addressCountry: 'FR' },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Est parisien' },
+    { '@type': 'City', name: 'Montreuil' },
+    { '@type': 'City', name: 'Bagnolet' },
+    { '@type': 'City', name: 'Vincennes' },
+  ],
+  sameAs: [site.youtube, site.ficheGoogle].filter(Boolean),
+};
+const blocs = [entreprise, ...jsonld];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3D6382" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo titre={titre} description={description} image={image} type={type} noindex={noindex} />
+    {blocs.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <Entete />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Pied />
+    <script>
+      // Reconstitue le téléphone / l'e-mail au clic (les robots ne les voient pas)
+      const lire = (v: string) => [...new TextDecoder().decode(Uint8Array.from(atob(v), (c) => c.charCodeAt(0)))].reverse().join('');
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.protege');
+        if (!a || a.dataset.ok) return;
+        e.preventDefault();
+        const valeur = lire(a.dataset.v!);
+        const prefixe = { tel: 'tel:', sms: 'sms:', mail: 'mailto:' }[a.dataset.type as 'tel' | 'sms' | 'mail'];
+        a.href = prefixe + valeur;
+        a.dataset.ok = '1';
+        if (a.dataset.revele) { a.textContent = lire(a.dataset.a!); return; }
+        window.location.href = a.href;
+      });
+    </script>
+  </body>
+</html>

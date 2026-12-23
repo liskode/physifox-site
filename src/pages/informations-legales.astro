@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+const page = (await getEntry('legal', 'informations-legales'))!;
+const { Content } = await render(page);
+---
+<Base titre="Informations légales : mentions, CGV, confidentialité | Physifox" description="Mentions légales, conditions générales de vente et politique de confidentialité de Physifox.">
+  <section>
+    <div class="etroit prose carte-blanche">
+      <h1>{page.data.titre}</h1>
+      {page.data.miseAJour && <p class="petit">Mise à jour : {page.data.miseAJour}</p>}
+      <Content />
+    </div>
+  </section>
+</Base>
+<style>.carte-blanche { background: #fff; border-radius: 14px; padding: 1.5rem 1.75rem; }</style>

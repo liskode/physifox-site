@@ -1,0 +1,22 @@
+---
+import { site } from '../config';
+interface Props { titre: string; description: string; image?: string; type?: string; noindex?: boolean; }
+const { titre, description, image = '/images/partage.png', type = 'website', noindex = false } = Astro.props;
+const canonique = new URL(Astro.url.pathname, site.url).href;
+const imageAbs = new URL(image, site.url).href;
+---
+<title>{titre}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonique} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:type" content={type} />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content="Physifox" />
+<meta property="og:title" content={titre} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonique} />
+<meta property="og:image" content={imageAbs} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+{site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}

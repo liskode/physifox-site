@@ -1,0 +1,10 @@
+---
+titre: "Fonctionnement"
+ordre: 2
+---
+
+**Séances de 1 h à 2 h**, idéalement chaque semaine. Des séances plus intenses sont possibles pendant les vacances scolaires si le besoin s'en fait sentir, ou pour ne pas décrocher en cas de perturbations dans l'établissement.
+
+**Un suivi entre les séances** : questions de l'élève, correction des exercices donnés, relances pour s'assurer d'un travail régulier. J'ai développé un logiciel pour faciliter ce suivi ; il permet aussi aux parents de voir le travail effectué.
+
+**Des acquis sur le long terme**, grâce à des outils éprouvés des sciences cognitives (répétition espacée, boîte de Leitner…). Il ne s'agit pas seulement de réussir le prochain contrôle, mais que les notions restent acquises pour la suite : brevet, bac, études supérieures.

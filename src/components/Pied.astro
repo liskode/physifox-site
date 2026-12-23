@@ -1,0 +1,22 @@
+---
+import { site, sapAffiche } from '../config';
+import { Image } from 'astro:assets';
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logo-sap.{png,jpg,svg}', { eager: true });
+const logoSAP = Object.values(logos)[0]?.default;
+const annee = new Date().getFullYear();
+---
+<footer class="pied">
+  <div class="conteneur legal">
+    {logoSAP && <Image src={logoSAP} alt="Services à la personne" width={110} class="logo-sap" />}
+    <p>
+      Physifox — {site.proprietaire}, {site.statut} — {site.adresse} — SIRET {site.siret} — {sapAffiche()} — {site.mentionTVA}.
+      <br /><a href="/informations-legales/">Mentions légales, CGV et confidentialité</a> · © {annee}
+    </p>
+  </div>
+</footer>
+<style>
+  .pied { padding: 1.75rem 0; font-size: .9rem; background: #fff; color: var(--anthracite); }
+  .legal { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+  .legal p { flex: 1 1 20rem; margin: 0; }
+  .logo-sap { flex: none; }
+</style>

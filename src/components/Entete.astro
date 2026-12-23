@@ -1,0 +1,60 @@
+---
+import { site } from '../config';
+import Protege from './Protege.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-physifox.png';
+const sections = [
+  { href: '/#qui-suis-je', texte: 'Qui suis-je' },
+  { href: '/#fonctionnement', texte: 'Fonctionnement' },
+  { href: '/#combien-ca-coute', texte: 'Tarif' },
+];
+---
+<header class="entete">
+  <div class="conteneur barre">
+    <a href="/" class="marque" aria-label="Physifox, accueil">
+      <Image src={logo} alt="" height={52} densities={[1, 2]} loading="eager" />
+      <span>Physifox</span>
+    </a>
+    <nav class="haut" aria-label="Contact et espace FoxBox">
+      <Protege type="tel" class="bouton">Appeler</Protege>
+      <Protege type="sms" class="bouton secondaire">Message</Protege>
+      <a class="bouton secondaire" href={site.foxbox} rel="noopener">Connexion FoxBox</a>
+    </nav>
+    <details class="menu">
+      <summary><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+      <ul>
+        {sections.map((l) => <li><a href={l.href}>{l.texte}</a></li>)}
+        <li><Protege type="tel">Appeler</Protege></li>
+        <li><Protege type="sms">Envoyer un SMS</Protege></li>
+        <li><Protege type="mail">Envoyer un e-mail</Protege></li>
+        <li><a href={site.foxbox} rel="noopener">Connexion FoxBox</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+<style>
+  .entete { background: var(--blanc); border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 50; }
+  .barre { display: flex; align-items: center; justify-content: space-between; min-height: 4.2rem; gap: 1rem; }
+  .marque { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.35rem; color: var(--nuit); text-decoration: none; }
+  .marque img { height: 52px; width: auto; }
+  .haut { display: none; gap: .6rem; }
+  .haut .bouton { padding: .55rem 1.1rem; font-size: .98rem; }
+  .menu { background: none; border: 0; padding: 0; margin: 0; border-radius: 0; }
+  .menu summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .5rem; font-weight: 700; padding: .5rem .8rem; border: 2px solid var(--nuit); border-radius: 999px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .burger, .burger::before, .burger::after { display: block; width: 18px; height: 2px; background: var(--nuit); position: relative; }
+  .burger::before, .burger::after { content: ""; position: absolute; left: 0; }
+  .burger::before { top: -6px; } .burger::after { top: 6px; }
+  .menu ul { list-style: none; margin: 0; padding: .5rem 1.25rem 1rem; position: absolute; left: 0; right: 0; top: 100%; background: var(--blanc); border-bottom: 1px solid var(--bord); }
+  .menu a { display: block; padding: .7rem 0; color: var(--nuit); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--bord); }
+  @media (min-width: 48rem) {
+    .menu { display: none; }
+    .haut { display: flex; }
+  }
+</style>
+<script>
+  // Referme le menu après un clic sur un lien (téléphone)
+  document.querySelectorAll<HTMLAnchorElement>('.menu a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+  );
+</script>

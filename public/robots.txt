@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cours.physifox.fr/sitemap-index.xml
