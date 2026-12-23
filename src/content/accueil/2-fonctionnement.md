@@ -5,7 +5,7 @@ ordre: 2
 
 **Séances de 1 h à 2 h**, idéalement chaque semaine. Des séances plus intenses sont possibles pendant les vacances scolaires si le besoin s'en fait sentir, ou pour ne pas décrocher en cas de perturbations dans l'établissement.
 
-**Un suivi entre les séances** : questions de l'élève, correction des exercices donnés, relances pour s'assurer d'un travail régulier. J'ai développé un logiciel pour faciliter ce suivi ; il permet aussi aux parents de voir le travail effectué et communiquer avec l'enseignant.
+**Un suivi entre les séances** : questions de l'élève, correction des exercices donnés, relances pour s'assurer d'un travail régulier. J'ai développé un logiciel pour faciliter ce suivi. Il permet aussi aux parents de voir le travail effectué et communiquer avec l'enseignant.
 
 ![Capture de la plateforme de suivi FoxBox](../../assets/capture-foxbox.png)
 
