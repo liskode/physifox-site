@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+const page = (await getEntry('legal', 'suivi'))!;
+const { Content } = await render(page);
+---
+<Base titre="Le suivi entre les séances : la FoxBox | Physifox" description="Comment fonctionne le suivi entre les cours particuliers : travail à faire, révisions par flashcards, contrôles, espace parents et messagerie.">
+  <section>
+    <div class="etroit prose carte-blanche">
+      <h1>{page.data.titre}</h1>
+      <Content />
+      <p><a href="/#fonctionnement">← Retour à l'accueil</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .carte-blanche { background: #fff; border-radius: 14px; padding: 1.5rem 1.75rem; }
+  .carte-blanche :global(img) { border-radius: 10px; border: 1px solid var(--bord); margin: 1rem auto; }
+</style>
