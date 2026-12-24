@@ -15,7 +15,7 @@ Une heure de cours par semaine ne suffit pas toujours : ce qui compte, c'est aus
 
 ## Des révisions qui durent
 
-Les flashcards sont rangées en boîtes, selon la méthode de Leitner (répétition espacée) : ce que l'élève sait revient de moins en moins souvent, ce qu'il oublie revient vite. Il suffit d'un seul bouton pour réviser toutes ses matières. Un objectif du jour et un calendrier de régularité l'aident à garder le rythme, et je vois tout de suite s'il décroche.
+Les flashcards sont organisées selon la méthode de Leitner (répétition espacée) : ce que l'élève sait revient de moins en moins souvent, ce qu'il oublie revient vite. Il suffit d'un seul bouton pour réviser toutes ses matières. Un objectif du jour et un calendrier de régularité l'aident à garder le rythme, et je vois tout de suite s'il décroche.
 
 Pour chaque notion du programme, je sais si elle est **pas encore vue, vue, à retravailler ou acquise**. Les séances se concentrent sur ce qui en a besoin.
 
