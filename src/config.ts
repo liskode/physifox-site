@@ -11,7 +11,7 @@ export const site = {
   // --- Tarif ----------------------------------------------------------
   // Prix TTC d'une heure de cours (ce qui est facturé).
   // Le prix « après crédit d'impôt » est calculé tout seul (50 %).
-  tarifHoraire: 38,
+  tarifHoraire: 48,
   tauxCreditImpot: 0.5,
   // Petite mention sous le prix (laissez '' pour ne rien afficher)
   mentionTarif: 'Tarif de lancement 2026-2027',
