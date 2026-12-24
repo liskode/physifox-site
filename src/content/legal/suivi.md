@@ -9,9 +9,9 @@ Une heure de cours par semaine ne suffit pas toujours : ce qui compte, c'est aus
 ## Comment ça marche
 
 1. **La séance a lieu.** J'y note ce qui a été travaillé et le travail pour la prochaine fois, avec les documents utiles.
-2. **L'élève travaille entre les séances.** Il indique s'il a fait le travail (« Fait ! », « J'ai essayé mais c'était dur »…), pose ses questions et peut déposer une photo de son exercice.
+2. **L'élève travaille entre les séances.** Il pose ses questions et peut déposer une photo de son exercice.
 3. **Il révise un peu chaque jour.** Les notions vues en séance deviennent des cartes de révision (flashcards), qu'il revoit quelques minutes par jour sur son téléphone.
-4. **Le contrôle vérifie.** L'élève ou ses parents signalent un contrôle à venir et son programme ; nous le préparons ensemble, puis la note et la copie rejoignent le suivi.
+4. **Gestion des évaluations (DS).** L'élève ou ses parents signalent un contrôle à venir et son programme ; nous le préparons ensemble, puis la note et la copie rejoignent le suivi.
 
 ## Des révisions qui durent
 
