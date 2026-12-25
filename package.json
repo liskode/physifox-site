@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "rm -rf node_modules/.astro .astro && astro build",
     "preview": "astro preview",
     "coder": "node scripts/coder.mjs"
   },
